@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.expo/
+dist/
+build/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+# TAXIPREP - Environment files
+!.env.*.example
