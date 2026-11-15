@@ -1,42 +1,25 @@
-TAXIPREP — PATCH 0004: SERVER-ONLY GRADER
+TAXIPREP — ENTREGA: SISTEMA INICIAL DE CUENTAS
 
-IMPORTANT
-This patch closes a real issue: public.grade_question_batch(jsonb) was executable
-by anon and authenticated clients and returned correct answers after a submitted
-option. A caller could enumerate options through the public database RPC.
+1. Hazlo desde la raíz del proyecto (la carpeta que contiene package.json y pnpm-workspace.yaml).
+2. Conserva el commit base actual. No ejecutes git reset ni vuelvas a aplicar las migraciones SQL 0001–0004.
+3. Descomprime este ZIP sobre la raíz del proyecto y acepta combinar carpetas.
+4. Los archivos de esta entrega son nuevos, excepto apps/web/src/app/page.tsx, que se actualiza para añadir los enlaces de acceso y registro.
+5. No hay migraciones SQL nuevas y no hay dependencias nuevas.
+6. No edites ni compartas apps/web/.env.local. Esta entrega utiliza el cliente público existente para Auth.
+7. Revisa docs/AUTH_SETUP.md antes de probar los correos.
 
-1) BACK UP THE PROJECT / CREATE A GIT COMMIT.
-2) In Supabase SQL Editor, create a new query and run:
-   supabase/migrations/0004_grader_server_only.sql
-   Run it once. It removes the old one-argument RPC and creates a two-argument
-   RPC executable only by service_role.
-3) Copy/merge the apps/ folder into the project root, preserving unrelated files.
-   Replace these two route files and add admin.ts:
-   - apps/web/src/app/api/demo/answer/route.ts
-   - apps/web/src/app/api/demo/submit/route.ts
-   - apps/web/src/lib/supabase/admin.ts
-4) Add the server-only variables to apps/web/.env.local:
-   SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-   SUPABASE_SECRET_KEY=sb_secret_...
-   Obtain a new Secret API key from Supabase Dashboard > Project Settings > API Keys.
-   Do not paste it in chat, put NEXT_PUBLIC_ before it, commit it, or use it in
-   browser/mobile code. Keep the already-configured publishable variables.
-5) Restart Next.js.
-6) Run supabase/verification/verify_0004_grader_server_only.sql in Supabase.
-   All six checks must return true.
-7) Test GET /api/demo/questions, then learning correction and final submission.
+Después de copiar los archivos:
 
-SECURITY DESIGN
-- private.has_course_access(uuid) remains executable by anon/authenticated for
-  its RLS helper purpose. Its body scopes the check to auth.uid().
-- public.grade_question_batch(jsonb,uuid) is callable only by service_role.
-- Next.js verifies the cookie session with supabase.auth.getUser(), then sends
-  that verified user id to the server-only RPC. It never accepts a user id from
-  the request body.
-- Anonymous users can grade only questions explicitly marked is_preview=true.
-- Paid/non-preview questions require an active entitlement for the verified user.
-- SUPABASE_SECRET_KEY bypasses RLS; this admin client is restricted to these
-  server route handlers. Never import it into Client Components or mobile apps.
+  pnpm --filter @taxiprep/web build
 
-This does not yet persist exam attempts. That is a separate migration / feature.
-Rate limiting and attempt lifecycle controls are still required before launch.
+Si la compilación termina correctamente:
+
+  pnpm --filter @taxiprep/web dev
+
+Pruebas:
+- http://localhost:3000/registro
+- http://localhost:3000/iniciar-sesion
+- http://localhost:3000/recuperar-contrasena
+- http://localhost:3000/alumno
+
+La página /privacidad informa expresamente de que el texto es provisional y que el registro no debe abrirse al público todavía.

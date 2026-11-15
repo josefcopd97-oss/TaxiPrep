@@ -1,0 +1,18 @@
+.form{display:grid;gap:15px}
+.field{display:grid;gap:7px}
+.label{font-size:12px;font-weight:700;color:#253a30}
+.input{width:100%;height:46px;border:1px solid #d5dfd7;border-radius:5px;padding:0 13px;background:#fff;color:#10231f;font:13px var(--sans,Arial,sans-serif);outline:none}
+.input:focus{border-color:#62846d;box-shadow:0 0 0 3px #e7f0e4}
+.hint{font-size:10px;line-height:1.5;color:#829087}
+.button{height:48px;border:0;border-radius:5px;background:#10231f;color:#fff;padding:0 18px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-top:5px}
+.button span{color:#b9f36a;font-size:18px}
+.button:disabled{opacity:.6;cursor:wait}
+.message{padding:12px 13px;border-radius:5px;font-size:12px;line-height:1.55}
+.error{background:#fff2ef;border:1px solid #f1c5bc;color:#8e3024}
+.success{background:#f0f7e9;border:1px solid #d4e7c5;color:#365b2b}
+.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:3px;font-size:11px;color:#607067}
+.links a{font-weight:700;color:#19382b;text-decoration:underline;text-underline-offset:3px}
+.checkboxRow{display:flex;align-items:flex-start;gap:9px;color:#66756d;font-size:11px;line-height:1.5}
+.checkboxRow input{margin-top:2px;accent-color:#203b29}
+.signOutButton{height:40px;border:1px solid #cdd8cf;border-radius:5px;background:#fff;color:#203b29;padding:0 14px;font-size:12px;font-weight:700;cursor:pointer}
+.signOutButton:disabled{opacity:.6;cursor:wait}

@@ -1,0 +1,15 @@
+.page{min-height:100vh;max-width:1120px;margin:0 auto;padding:0 28px 48px;color:#10231f}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce4dd}
+.brand{display:flex;align-items:center;gap:10px;font:800 13px var(--display,Manrope,sans-serif);letter-spacing:.13em}
+.mark{width:32px;height:32px;border-radius:9px;background:#10231f;color:#b9f36a;display:grid;place-items:center;font-size:18px;letter-spacing:0}
+.provisional{font:9px var(--mono,monospace);letter-spacing:.06em;color:#78857e;border:1px solid #cad4ca;padding:5px 7px;border-radius:3px}
+.backLink{font-size:12px;font-weight:700;border-bottom:1px solid #10231f;padding-bottom:5px}
+.card{width:min(100%,480px);margin:72px auto 0;background:#fff;border:1px solid #dce4dd;border-radius:10px;padding:36px;box-shadow:0 24px 65px #172c1b0c}
+.eyebrow{display:flex;align-items:center;gap:9px;font:10px var(--mono,monospace);letter-spacing:.12em;color:#66816d}
+.eyebrow span{width:7px;height:7px;border-radius:50%;background:#8cc34a;box-shadow:0 0 0 4px #e8f2df}
+.card h1{font:800 32px/1.12 var(--display,Manrope,sans-serif);letter-spacing:-.045em;margin:20px 0 10px}
+.description{color:#66756d;font-size:13px;line-height:1.65;margin:0 0 26px}
+.footer{border-top:1px solid #e5ebe5;margin-top:24px;padding-top:20px;text-align:center;color:#65756d;font-size:12px;line-height:1.7}
+.footer a{font-weight:700;color:#17362b;text-decoration:underline;text-underline-offset:3px}
+.legal{text-align:center;color:#87938c;font:10px var(--mono,monospace);letter-spacing:.03em;margin:22px 0}
+@media(max-width:560px){.page{padding:0 16px 32px}.topbar{height:68px}.card{margin-top:36px;padding:25px 20px}.card h1{font-size:28px}.provisional{display:none}}

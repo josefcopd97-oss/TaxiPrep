@@ -10,8 +10,8 @@ export default function Home() {
     <main className="shell">
       <nav className="nav">
         <a className="brand" href="#inicio"><span className="brand-mark">T</span> TAXIPREP<span className="provisional">PROVISIONAL</span></a>
-        <div className="nav-links"><a href="#metodo">Método</a><a href="#temario">Temario</a><a href="#demo">Simulador</a></div>
-        <a className="nav-cta" href="/simulador">Probar simulador <span>↗</span></a>
+        <div className="nav-links"><a href="#metodo">Método</a><a href="#temario">Temario</a><a href="#demo">Simulador</a><a href="/iniciar-sesion">Acceso alumnos</a></div>
+        <a className="nav-cta" href="/registro">Crear cuenta <span>↗</span></a>
       </nav>
 
       <section className="hero" id="inicio">
